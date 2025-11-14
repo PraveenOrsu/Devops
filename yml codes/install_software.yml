@@ -1,0 +1,17 @@
+---
+- name: Download and install RPM package from Google Drive
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Download RPM from Google Drive
+      get_url:
+        url: "https://drive.google.com/uc?export=download&id=YOUR_FILE_ID"
+        dest: /tmp/software.rpm
+        mode: '0644'
+
+    - name: Install the software using yum
+      yum:
+        name: /tmp/software.rpm
+        state: present

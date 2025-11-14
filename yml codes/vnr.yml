@@ -1,0 +1,11 @@
+---
+- name: Replace text in a file
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Replace 'Hello World' with 'Welcome to VNR'
+      replace:
+        path: /home/user/sample.txt     # file on client
+        regexp: "Hello World"           # text to find
+        replace: "Welcome to VNR"       # new text
